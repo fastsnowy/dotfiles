@@ -4,12 +4,15 @@
 
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
-brew install openssl fzf
+eval "$(/opt/homebrew/bin/brew shellenv)"
+brew install openssl fzf mise starship
 
 {{ else if eq .chezmoi.os "linux" }}
 
 sudo apt-get update
 sudo apt-get install -y build-essential libssl-dev libreadline-dev zlib1g-dev cmake pkg-config
+curl -fsSL https://mise.run | sh
+curl -fsSL https://starship.rs/install.sh | sh -s -- -y -b "$HOME/.local/bin"
 
 {{ else if eq .chezmoi.os "windows" }}
 
