@@ -14,7 +14,6 @@ watchexec = "latest"
 "cargo:bat" = "latest"
 "cargo:broot" = "latest"
 "npm:@biomejs/biome" = "latest"
-"ubi:rhysd/actionlint" = "latest"
 "npm:@dataform/cli" = "latest"
 pipx = "latest"
 yazi = "latest"
@@ -31,6 +30,7 @@ bottom = "latest"
 dust = "latest"
 "cargo:navi" = "latest"
 pinact = "latest"
+"npm:cf" = "latest"
 
 [settings]
 legacy_version_file_disable_tools = ["terraform", "packer"]
