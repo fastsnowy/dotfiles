@@ -281,6 +281,16 @@
       "skillFolderHash": "81e8196f4dd4bf9fc5f0a1b827f4148af52a4391",
       "installedAt": "2026-11-18T06:05:41.726Z",
       "updatedAt": "2026-11-18T06:05:41.726Z"
+    },
+    "documentation-guidelines": {
+      "commit": "1558c685fbbaf487bc1cf809a3139c428ca662e1",
+      "installedAt": "2026-12-23T10:27:54.483Z",
+      "skillFolderHash": "e4a7fbebd1be110455c9a16966ca34e697a4fa3d",
+      "skillPath": "skills/documentation-guidelines/SKILL.md",
+      "source": "enunun/system-development-skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/enunun/system-development-skills.git",
+      "updatedAt": "2026-12-23T10:27:54.483Z"
     }
   },
   "dismissed": {
