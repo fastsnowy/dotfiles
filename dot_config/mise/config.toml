@@ -29,8 +29,9 @@ glow = "latest"
 bottom = "latest"
 dust = "latest"
 "cargo:navi" = "latest"
-pinact = "latest"
+gh = { version = "latest", postinstall = "gh extension install github/gh-actions-lock" }
 "npm:cf" = "latest"
+"npm:supabase" = "latest"
 
 [settings]
 legacy_version_file_disable_tools = ["terraform", "packer"]
