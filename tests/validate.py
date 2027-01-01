@@ -122,7 +122,7 @@ chmod +x "$HOME/.cargo/bin/cargo"
         (self.root / 'bin/curl').write_text('#!/bin/sh\nexit 99\n')
         run(['bash'], input=script, env=env)
         self.assertEqual((self.root / 'cargo.log').read_text().splitlines(),
-                         ['install --locked sheldon mise eza zabrze'] * 2)
+                         ['install --locked sheldon eza zabrze'] * 2)
 
     def test_failed_rust_download_stops_bootstrap(self):
         env = self.cargo_environment('exit 23\n')
