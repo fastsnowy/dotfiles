@@ -7,7 +7,7 @@ terraform = "latest"
 awscli = "latest"
 gcloud = "latest"
 ghq = "latest"
-zoxide = "latest"
+zoxide = { version = "latest", os = ["linux"] }
 poetry = "latest"
 uv = "latest"
 watchexec = "latest"
@@ -30,7 +30,7 @@ glow = "latest"
 bottom = "latest"
 dust = "latest"
 "cargo:navi" = "latest"
-gh = { version = "latest", postinstall = "gh extension install github/gh-actions-lock" }
+gh = { version = "latest", os = ["linux"], postinstall = "gh extension install github/gh-actions-lock" }
 "npm:cf" = "latest"
 "npm:supabase" = "latest"
 

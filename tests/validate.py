@@ -3,9 +3,11 @@
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
+import tomllib
 import unittest
 
 SOURCE = Path(__file__).resolve().parents[1]
@@ -92,6 +94,48 @@ class DotfilesTests(unittest.TestCase):
         result = run([ZSH, '-d', '-i', '-c', ':'], env=env)
         self.assertEqual(result.stdout.strip(), 'activated')
         self.assertEqual(result.stderr, '')
+
+    def test_homebrew_tools_are_not_installed_by_mise_on_macos(self):
+        brewfile = (SOURCE / 'dot_Brewfile').read_text()
+        homebrew = {name.split('/')[-1] for name in re.findall(r'^(?:brew|cask) "([^"]+)"', brewfile, re.M)}
+        tools = tomllib.loads((SOURCE / 'dot_config/mise/config.toml').read_text())['tools']
+
+        def installed_on(platform):
+            return {name.split(':')[-1] for name, tool in tools.items()
+                    if not isinstance(tool, dict) or platform in tool.get('os', [platform])}
+
+        self.assertEqual(homebrew & installed_on('macos'), set())
+        for name in ('gh', 'zoxide'):
+            self.assertIn(name, homebrew)
+            self.assertIn(name, installed_on('linux'))
+
+    def run_macos_bootstrap(self, bundle_status):
+        binaries = self.root / 'bin'
+        binaries.mkdir()
+        log = self.root / 'bootstrap.log'
+        stubs = {'brew': f'[ "$1" = shellenv ] && exit 0\necho "brew $1 $2" >> "{log}"\nexit {bundle_status}\n',
+                 'gh': f'echo "gh $*" >> "{log}"\n'}
+        for name, body in stubs.items():
+            (binaries / name).write_text('#!/bin/sh\n' + body)
+            (binaries / name).chmod(0o755)
+        script = self.render(SOURCE / 'scripts/run_onchange_before_01_install_brew.sh.tmpl', 'darwin')
+        for path in ('/opt/homebrew/bin/brew', '/usr/local/bin/brew'):
+            script = script.replace(path, str(binaries / 'brew'))
+        # The real Homebrew must stay unreachable from the test.
+        self.assertNotIn('/opt/homebrew', script)
+        self.assertNotIn('/usr/local', script)
+        env = {'HOME': str(self.home), 'PATH': str(binaries) + ':/usr/bin:/bin'}
+        result = subprocess.run(['bash'], input=script, env=env, text=True, capture_output=True)
+        return result.returncode, log.read_text().splitlines()
+
+    def test_macos_bootstrap_installs_gh_extension_after_packages(self):
+        self.assertEqual(self.run_macos_bootstrap(0),
+                         (0, ['brew bundle install', 'gh extension install github/gh-actions-lock']))
+
+    def test_failed_brew_bundle_stops_bootstrap(self):
+        status, calls = self.run_macos_bootstrap(1)
+        self.assertNotEqual(status, 0)
+        self.assertEqual(calls, ['brew bundle install'])
 
     def cargo_environment(self, curl_body):
         binaries = self.root / 'bin'

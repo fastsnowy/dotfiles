@@ -15,7 +15,7 @@ sh -c "$(curl -fsSL https://get.chezmoi.io)" -- init --apply fastsnowy
 mise install
 ```
 
-macOS restores Homebrew packages, apps, and fonts from `~/.Brewfile`. Open a new zsh session before running `mise install`.
+macOS restores Homebrew packages, apps, and fonts from `~/.Brewfile`. GitHub CLI and zoxide come from Homebrew on macOS and from mise on Linux. Open a new zsh session before running `mise install`.
 
 ## tools
 

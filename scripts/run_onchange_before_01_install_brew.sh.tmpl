@@ -22,6 +22,7 @@ if ! command -v brew >/dev/null 2>&1; then
     done
 fi
 brew bundle install --file {{ joinPath .chezmoi.sourceDir "dot_Brewfile" | quote }} --no-upgrade
+gh extension install github/gh-actions-lock
 {{ else -}}
 # The Linux bootstrap supports Debian/Ubuntu (apt).
 if ! command -v apt-get >/dev/null 2>&1; then
