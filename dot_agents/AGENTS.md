@@ -3,7 +3,7 @@
 - Keep AGENTS.md concise and prefer English; Japanese examples are fine.
 - Python: uv for environments and execution, Ruff for linting, pytest for tests, ty for type checking.
 - Node.js: pnpm for packages, Biome for linting.
-- GitHub Actions: pin actions to commit SHAs using pinact.
+- GitHub Actions: use version tags in `uses:`, run `gh actions-lock` after any change, and commit `.github/workflows/actions.lock`.
 
 Refer to `docs/` for design and requirements.
 
