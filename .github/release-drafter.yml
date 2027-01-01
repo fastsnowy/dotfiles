@@ -15,15 +15,18 @@ categories:
     label: "documentation"
   - title: "✅ Tests"
     label: "test"
+  # Exclude Dependabot updates from major version bumps.
+  - type: "version-resolver"
+    semver-increment: "major"
+    when:
+      label: "major"
+      exclude-label: "dependencies"
 
 change-template: "- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)"
 
 change-title-escapes: '\<*_&' # You can add # and @ to disable mentions, and add ` to disable code blocks.
 
 version-resolver:
-  major:
-    labels:
-      - "major"
   minor:
     labels:
       - "minor"
